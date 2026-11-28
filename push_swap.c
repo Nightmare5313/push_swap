@@ -6,7 +6,7 @@
 /*   By: nsaidi <nsaidi@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 20:11:27 by nsaidi            #+#    #+#             */
-/*   Updated: 2026/11/28 20:30:32 by nsaidi           ###   ########.fr       */
+/*   Updated: 2026/11/28 20:46:07 by nsaidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,10 @@ int	main(int ac, char **av)
 			if (nb >INT_MAX || nb < INT_MIN)
 				return (0); // cree ft qui free tout et return (0);
 			node = ft_lstnew(nb);
-			if (!node)
-				return (0);
 			ft_lstadd_back(&lst, node);
-
 			j++;
 		}
-		free(tab);
+		free(tab); // ft pour tout free;
 		i++;
 	}
 }
