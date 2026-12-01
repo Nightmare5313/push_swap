@@ -6,7 +6,7 @@
 /*   By: nsaidi <nsaidi@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 20:11:22 by nsaidi            #+#    #+#             */
-/*   Updated: 2026/11/28 20:31:11 by nsaidi           ###   ########.fr       */
+/*   Updated: 2026/11/30 18:26:50 by nsaidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,22 +19,32 @@ t_list	*ft_lstnew(int content)
 	node = malloc(sizeof(t_list));
 	if (!node)
 		return (NULL);
-	(*node).content = content;
+	(*node).value = content;
 	(*node).next = NULL;
 	return (node);
 }
 
-void	ft_lstdelone(t_list *lst, void (*del)(void *))
+void	ft_lstdelone(t_list *lst)
 {
-	if (!lst || !del)
+	if (!lst)
 		return ;
-	del(lst->content);
 	free(lst);
 }
-void	del(void *c)
+
+void	ft_lstclear(t_list **lst)
 {
-	free(c);
+	t_list	*t;
+
+	if (!lst )
+		return ;
+	while (*lst)
+	{
+		t = (*lst)->next;
+		ft_lstdelone(*lst);
+		*lst = t;
+	}
 }
+
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
@@ -55,6 +65,8 @@ void	ft_lstadd_back(t_list **lst, t_list *new)
 
 void	ft_lstadd_front(t_list **lst, t_list *new)
 {
+	if (!lst || !new)
+		return ;
 	new->next = *lst;
 	*lst = new;
 }
