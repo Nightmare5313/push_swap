@@ -6,7 +6,7 @@
 /*   By: nsaidi <nsaidi@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 20:11:34 by nsaidi            #+#    #+#             */
-/*   Updated: 2026/12/01 16:59:58 by nsaidi           ###   ########.fr       */
+/*   Updated: 2026/12/02 20:49:57 by nsaidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@
 typedef struct s_list
 {
 	int				value;
+	int				index;
 	struct s_list	*next;
 }					t_list;
 
@@ -28,7 +29,6 @@ void				ft_lstdelone(t_list *lst);
 void				ft_lstclear(t_list **lst);
 void				ft_lstadd_back(t_list **lst, t_list *new);
 void				ft_lstadd_front(t_list **lst, t_list *new);
-void				del(void *c);
 
 long				ft_atol(const char *nb);
 void				ft_tabclear(char **tab);

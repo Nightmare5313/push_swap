@@ -6,7 +6,7 @@
 /*   By: nsaidi <nsaidi@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 20:13:54 by nsaidi            #+#    #+#             */
-/*   Updated: 2026/12/01 17:12:15 by nsaidi           ###   ########.fr       */
+/*   Updated: 2026/12/02 18:16:26 by nsaidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,33 @@ int	is_valid_number(char *s)
 		i++;
 	}
 	return (1);
+}
+
+void	ft_index(t_list **stack)
+{
+	int	i;
+	int	v;
+	t_list	*node;
+	t_list	*t;
+	t_list	*p;
+
+	i = 0;
+	t = *stack;
+	while (t)
+	{
+		p = *stack;
+		v = p->value;
+		while(p)
+		{
+			if (p->value < v && p->index == 0)
+			{
+				v = p->value;
+				node = p;
+			}
+			p =  p->next; 
+		}
+		t = t->next;
+		node->index = i;
+		i++;
+	}
 }

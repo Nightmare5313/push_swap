@@ -6,7 +6,7 @@
 /*   By: nsaidi <nsaidi@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 20:11:22 by nsaidi            #+#    #+#             */
-/*   Updated: 2026/11/30 18:26:50 by nsaidi           ###   ########.fr       */
+/*   Updated: 2026/12/02 17:40:33 by nsaidi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,7 @@ t_list	*ft_lstnew(int content)
 	if (!node)
 		return (NULL);
 	(*node).value = content;
+	(*node).index = 0;
 	(*node).next = NULL;
 	return (node);
 }
